@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","definition_names":["ImbalanceConjecture.imbalanceMultiset","ImbalanceConjecture.IsGraphic","ImbalanceConjecture.IsImbalanceGraphic"],"enable_nanoda":true,"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["ImbalanceConjecture.line_graph_of_tree"]}

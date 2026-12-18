@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Imbalance graphic line graphs of trees"
+  description: >-
+    A Lean formalization of the theorem that the line graph of every finite
+    tree is imbalance graphic: the multiset of edge imbalances
+    |deg u - deg v| of the line graph is the degree multiset of a finite
+    simple graph, with zero imbalances retained as isolated vertices. The
+    statement is Conjecture 5.2 of Kozerenko and Serdiuk; the proof follows
+    Raoui's transition construction, specialized to line graphs of trees.
+  authors:
+    - "오현근 (Hyeongeun Oh)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "오현근 (Hyeongeun Oh)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C07", "05C75"]
+
+sources:
+  - title: "Regular Blocks and Imbalance Graphicness"
+    authors:
+      - "A. A. Raoui"
+    id: "https://www.researchgate.net/publication/412313632_Regular_Blocks_and_Imbalance_Graphicness"
+    type: "preprint"
+    location: "https://www.researchgate.net/publication/412313632_Regular_Blocks_and_Imbalance_Graphicness"
+    relationship: "formalizes"
+    note: >-
+      Corollary 5 is the theorem formalized here. The proof adapts Raoui's
+      transition construction (Theorem 1 and Corollaries 3 and 5) to line
+      graphs of trees instead of formalizing the general blockwise-regular
+      theorem. The version consulted is the ResearchGate manuscript; its
+      peer-review and publication status had not been confirmed when this
+      project was started, and a more stable reference should be substituted
+      if one becomes available.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "New results on imbalance graphic graphs"
+    authors:
+      - "S. Kozerenko"
+      - "A. Serdiuk"
+    type: "article"
+    location: "Opuscula Mathematica 43 (2023), 81-100"
+    relationship: "formalizes"
+    note: >-
+      Conjecture 5.2 of this paper is the statement formalized here. The
+      stronger Conjecture 5.1 (every block graph is imbalance graphic) is
+      out of scope for this project.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "formal-conjectures pull request #9689: imbalance conjecture for line graphs of trees"
+    authors:
+      - "오현근 (Hyeongeun Oh)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/pull/9689"
+    relationship: "other"
+    note: >-
+      The definitions and statement in Challenge.lean originate from this
+      pull request, where review identified Raoui's Corollary 5 as a proof
+      and hence the statement as a solved result suited to Palomar rather
+      than formal-conjectures.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete. The statement (Kozerenko-Serdiuk Conjecture 5.2) is
+    formalized in Challenge.lean and proved in the Imbalance library,
+    following Raoui's transition construction specialized to line graphs
+    of trees. The general block-graph statement (Conjecture 5.1) and
+    Raoui's Theorem 1 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "Muse"
+      tool_setup: >-
+        AI-assisted project design, repository scaffolding, and proof
+        development under the maintainer's direction, with human review of
+        the statement correspondence against the cited sources.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the result, verified the correspondence between
+    Raoui's Corollary 5 and the Lean statement (including the treatment of
+    zero imbalances), and selected the minimal scope. Design documents,
+    scaffolding, and proof code are produced with AI assistance and
+    reviewed by the maintainer before submission.
+
+fidelity:
+  divergences: >-
+    None known in the statement. The imbalance multiset counts every edge
+    with multiplicity, including zero imbalances, matching Raoui's
+    edge-indexed realizer in which zero imbalances are isolated vertices.
+    The proof is specialized to line graphs of trees rather than following
+    the full generality of Raoui's Theorem 1; this affects the proof route,
+    not the statement.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was audited against Raoui's Corollary 5 and the
+    Kozerenko-Serdiuk conjecture, including definitions of imbalance,
+    graphic multisets, and the small cases with at most one edge. No
+    external mathematical review has taken place yet.
+
+alignment:
+  namespace: "ImbalanceConjecture"
+  statements:
+    - source: "Kozerenko-Serdiuk Conjecture 5.2; Raoui, Regular Blocks and Imbalance Graphicness, Corollary 5"
+      lean: "ImbalanceConjecture.line_graph_of_tree"
+      module: "Challenge"
+      status: "partial"
+      note: >-
+        Statement formalized; proof in progress in Imbalance.Realizer. The
+        finite-tree hypothesis is Mathlib's SimpleGraph.IsTree on a Fintype
+        vertex type, and the realizer is a simple graph on Fin n whose
+        degree multiset, zeros included, equals the imbalance multiset of
+        the line graph.
+
+acknowledgements: >-
+  Mathlib and its contributors; the Palomar starter template; Bo Cowgill,
+  whose review of formal-conjectures PR #9689 identified Raoui's proof.
