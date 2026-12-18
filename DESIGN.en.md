@@ -1,4 +1,4 @@
-[한국어](DESIGN.md)
+[한국어](DESIGN.md) · [English](DESIGN.en.md) · [简体中文](DESIGN.zh.md)
 
 # Palomar Migration Design — Minimal Scope (Line Graph Only)
 
