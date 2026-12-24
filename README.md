@@ -14,10 +14,10 @@ Imbalance Graphicness*, Corollary 5, proves it.
 
 ## Status
 
-Work in progress. The statement is formalized in `Challenge.lean`; the
-proof is under development in the `Imbalance` library and the main theorem
-still contains a placeholder `sorry`. This repository is not yet ready for
-Palomar submission.
+The statement is formalized in `Challenge.lean` and proved in the `Imbalance`
+library, which contains no `sorry`. The only remaining `sorry` is the
+intentional one in `Challenge.lean`, which states the theorem for
+`Solution.lean` to match.
 
 ## Proof plan
 
@@ -58,9 +58,6 @@ ruby scripts/validate-formalization.rb
 ./scripts/verify-comparator.sh
 ```
 
-Comparator is expected to fail until the placeholder `sorry` in
-`Imbalance/Realizer.lean` is replaced by the completed proof.
-
-When the proof is complete, submission goes through the [Palomar submission
+Submission goes through the [Palomar submission
 form](https://submit.palomar-registry.org/) with the full 40-character
 commit SHA of the final public snapshot.

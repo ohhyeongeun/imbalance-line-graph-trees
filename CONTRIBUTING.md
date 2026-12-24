@@ -14,9 +14,9 @@ Ground rules:
 - Every `.lean` file uses the Lean module system and stays well under the
   Palomar per-file line cap; `Challenge.lean` additionally stays under its
   stricter limits.
-- No `sorry` or `native_decide` in the proof development, except the single
-  tracked placeholder in `Imbalance/Realizer.lean` while the proof is under
-  construction. Keep `status.sorry_count` in `formalization.yaml` accurate.
+- No `sorry` or `native_decide` in the proof development. The `sorry` in
+  `Challenge.lean` is part of the statement surface and stays.
+  Keep `status.sorry_count` in `formalization.yaml` accurate.
 - Run before submitting changes:
 
   ```text
@@ -25,5 +25,3 @@ Ground rules:
   ruby scripts/validate-formalization.rb
   ./scripts/verify-comparator.sh
   ```
-
-  Comparator passes only once the proof is complete.
