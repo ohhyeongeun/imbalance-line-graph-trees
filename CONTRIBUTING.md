@@ -20,8 +20,6 @@ Ground rules:
 - Run before submitting changes:
 
   ```text
-  python3 scripts/check-lean-sources.py
   lake build
-  ruby scripts/validate-formalization.rb
-  ./scripts/verify-comparator.sh
+  lake comparator
   ```

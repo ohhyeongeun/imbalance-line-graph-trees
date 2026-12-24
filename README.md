@@ -44,18 +44,13 @@ without formalizing the general blockwise-regular theorem:
 - `formalization.yaml` — provenance, authorship, automation, and review
   metadata.
 - `LICENSE` — Apache License 2.0, matching `project.license`.
-- `docbuild/` — nested doc-gen4 project.
-- `scripts/verify-comparator.sh` — runs the toolchain's `lake comparator`
-  over `comparator.json` as Palomar does.
 
 ## Checks
 
 ```text
 lake exe cache get
 lake build
-(cd docbuild && lake build Imbalance:docs)
-ruby scripts/validate-formalization.rb
-./scripts/verify-comparator.sh
+lake comparator
 ```
 
 Submission goes through the [Palomar submission
